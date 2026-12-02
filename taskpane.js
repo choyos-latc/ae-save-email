@@ -114,10 +114,18 @@ function cleanPart(s) {
   return (s || "").replace(/[\\/:*?"<>|#%]/g, "").replace(/\s+/g, "").trim();
 }
 
-// Same convention as the existing files: CRM-26-XXXX-L3HG-125.eml
+// Same convention as the existing files: CRM-26-XXXX-L3HG-125
+// plus the email's received date/time so several emails of the same CRM don't overwrite each other:
+// CRM-26-1234-L3HG-125 - 2026-12-02 1540.eml
 function buildFileName(v) {
   const parts = [cleanPart(v.crm), cleanPart(v.type), cleanPart(v.size)].filter(Boolean);
-  return parts.length ? parts.join("-") + ".eml" : "";
+  if (!parts.length) return "";
+  return parts.join("-") + " - " + stamp(mail.received || new Date()) + ".eml";
+}
+
+function stamp(d) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}${p(d.getMinutes())}`;
 }
 
 function updateFileName() {
@@ -145,7 +153,7 @@ async function onSave(e) {
   btn.disabled = true;
   try {
     const values = getValues();
-    await previewSave(values);
+    sendToAeTeam(values);
   } catch (err) {
     showResult("err", "Error: " + escapeHtml(err.message || String(err)));
   } finally {
@@ -153,17 +161,51 @@ async function onSave(e) {
   }
 }
 
-// Phase 1: show what would be saved. Phase 2 replaces this with Graph upload + Excel row.
-async function previewSave(v) {
+// Option B: open a new email to the ae-team shared mailbox with the original email attached
+// and the form data encoded in the body. A Power Automate flow picks it up, saves the
+// attachment to SharePoint with fileName and adds the Excel row.
+const AE_MAILBOX = "ae-team@leistritzcorp.com";
+const SUBJECT_TAG = "[AE-SAVE]";
+
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+function sendToAeTeam(v) {
+  const item = Office.context.mailbox.item;
+  if (!Office.context.requirements.isSetSupported("Mailbox", "1.6")) {
+    throw new Error("This Outlook version is too old for this button (needs Mailbox 1.6).");
+  }
+
+  const payload = { ...v, origFrom: mail.from, origReceived: mail.received ? mail.received.toISOString() : "" };
+  const encoded = toBase64Utf8(JSON.stringify(payload));
+
   const rows = EXCEL_COLUMNS
     .filter(([id]) => v[id])
-    .map(([id, label]) => `<tr><td>${label}</td><td>${escapeHtml(v[id])}</td></tr>`)
+    .map(([id, label]) => `<tr><td style="padding:2px 8px;font-weight:bold">${label}</td><td style="padding:2px 8px">${escapeHtml(v[id])}</td></tr>`)
     .join("");
+
+  const htmlBody =
+    `<p>Saved with <b>Save to Commercial Info</b>. Just press <b>Send</b>.</p>` +
+    `<table style="border-collapse:collapse;font-family:Segoe UI,Arial;font-size:12px">${rows}</table>` +
+    `<p style="color:#999;font-size:9px">AESAVE:${encoded}:END</p>`;
+
+  const attachName = (cleanPart(mail.subject) || "email").slice(0, 80);
+
+  Office.context.mailbox.displayNewMessageForm({
+    toRecipients: [AE_MAILBOX],
+    subject: `${SUBJECT_TAG} ${v.fileName.replace(/\.eml$/, "")}`,
+    htmlBody: htmlBody,
+    attachments: [{ type: "item", itemId: item.itemId, name: attachName }]
+  });
+
   showResult("ok",
-    `<b>Test mode (Phase 1):</b> nothing has been saved yet.<br>` +
-    `The email would be saved as <code>${escapeHtml(v.fileName)}</code> in ` +
-    `<i>AE Team / 01 Commercial Info</i>, and this row would be added to the Excel:` +
-    `<table>${rows}</table>`);
+    `A new email to <b>ae-team</b> was opened with this email attached.<br>` +
+    `<b>Press Send</b> in that window. In a few minutes it will be saved as ` +
+    `<code>${escapeHtml(v.fileName)}</code> and logged in the Excel.`);
 }
 
 function showResult(kind, html) {
