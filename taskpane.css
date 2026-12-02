@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 12px 14px 24px;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  font-size: 13px;
+  color: #1f1f1f;
+  background: #fff;
+}
+header h1 { font-size: 16px; margin: 0 0 6px; color: #0f4c81; }
+.mail-info {
+  font-size: 12px; color: #555; background: #f3f6f9;
+  border-left: 3px solid #0f4c81; padding: 6px 8px; margin-bottom: 10px;
+  word-break: break-word;
+}
+.mail-info b { color: #1f1f1f; }
+h2 { font-size: 13px; margin: 14px 0 6px; color: #0f4c81; text-transform: uppercase; letter-spacing: .03em; }
+label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 12px; }
+input, select, textarea {
+  display: block; width: 100%; margin-top: 3px; padding: 6px 7px;
+  font: inherit; font-weight: 400; border: 1px solid #c8c8c8; border-radius: 3px; background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: #0f4c81; box-shadow: 0 0 0 1px #0f4c81; }
+.invalid { border-color: #c4314b !important; box-shadow: 0 0 0 1px #c4314b !important; }
+.req { color: #c4314b; }
+.row { display: flex; gap: 8px; }
+.row label:first-child { flex: 2; }
+.row label:last-child { flex: 1; }
+details { margin-top: 12px; border: 1px solid #e1e1e1; border-radius: 3px; padding: 6px 8px; }
+summary { cursor: pointer; font-weight: 600; color: #0f4c81; font-size: 13px; }
+details[open] summary { margin-bottom: 8px; }
+.filename { margin: 14px 0 10px; font-size: 12px; }
+.filename code {
+  display: block; margin-top: 3px; padding: 6px 7px; background: #f3f3f3;
+  border-radius: 3px; word-break: break-all; font-size: 12px;
+}
+button {
+  width: 100%; padding: 9px; font: inherit; font-weight: 600; color: #fff;
+  background: #0f4c81; border: none; border-radius: 3px; cursor: pointer;
+}
+button:hover { background: #0b3a63; }
+button:disabled { background: #9bb3c9; cursor: default; }
+.result { margin-top: 14px; padding: 10px; border-radius: 3px; font-size: 12px; }
+.result.ok { background: #eaf6ec; border: 1px solid #9fd3a8; }
+.result.err { background: #fdecee; border: 1px solid #f1a9b4; }
+.result table { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.result td { padding: 2px 4px; border-bottom: 1px solid #dde; vertical-align: top; }
+.result td:first-child { font-weight: 600; white-space: nowrap; width: 40%; }

@@ -1,1 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Save to Commercial Info</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css">
+</head>
+<body>
+  <header>
+    <h1>Save to Commercial Info</h1>
+    <div id="mailInfo" class="mail-info">Loading email…</div>
+  </header>
 
+  <form id="form" autocomplete="off" novalidate>
+    <section>
+      <h2>Identification</h2>
+      <label>CRM # <span class="req">*</span>
+        <input id="crm" placeholder="CRM-26-1234" required>
+      </label>
+      <label>IC-CRM #
+        <input id="icCrm">
+      </label>
+      <label>Scope
+        <select id="scope">
+          <option value="">—</option>
+          <option>Bareshaft</option>
+          <option>Assembly</option>
+        </select>
+      </label>
+      <label>Type (Pump Model) <span class="req">*</span>
+        <select id="type" required></select>
+      </label>
+      <label>Designation
+        <input id="designation">
+      </label>
+      <label>Size <span class="req">*</span>
+        <input id="size" placeholder="125" required>
+      </label>
+    </section>
+
+    <details>
+      <summary>Materials</summary>
+      <div id="materials"></div>
+    </details>
+
+    <section>
+      <h2>Commercial</h2>
+      <label>Mechanical seal
+        <select id="mechSeal">
+          <option value="">—</option>
+          <option>Single-Component</option>
+          <option>Single-Cartridge</option>
+          <option>Double-Component</option>
+          <option>Double-Cartridge</option>
+        </select>
+      </label>
+      <div class="row">
+        <label>Price
+          <input id="price" inputmode="decimal">
+        </label>
+        <label>Crry
+          <select id="crry">
+            <option>USD</option>
+            <option>EUR</option>
+          </select>
+        </label>
+      </div>
+      <label>Comments
+        <textarea id="comments" rows="3"></textarea>
+      </label>
+    </section>
+
+    <div class="filename">
+      <span>File name:</span>
+      <code id="fileName">—</code>
+    </div>
+
+    <button type="submit" id="saveBtn">Save</button>
+  </form>
+
+  <div id="result" class="result" hidden></div>
+
+  <script src="taskpane.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AE Team - Save to Commercial Info (Phase 1 prototype)
+  BEFORE LOADING: replace every "https://TU-USUARIO.github.io/ae-save-email"
+  with your real GitHub Pages URL (and TU-USUARIO.github.io in AppDomain).
+-->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+           xsi:type="MailApp">
+  <Id>dcc99335-e6da-4363-b5bf-bac1c630d32b</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Leistritz AE Team</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Save to Commercial Info"/>
+  <Description DefaultValue="Save the selected email to AE Team / 01 Commercial Info and log it in the pricing Excel."/>
+  <IconUrl DefaultValue="https://TU-USUARIO.github.io/ae-save-email/assets/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://TU-USUARIO.github.io/ae-save-email/assets/icon-128.png"/>
+  <SupportUrl DefaultValue="https://TU-USUARIO.github.io/ae-save-email/"/>
+  <AppDomains>
+    <AppDomain>https://TU-USUARIO.github.io</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://TU-USUARIO.github.io/ae-save-email/taskpane.html"/>
+        <RequestedHeight>250</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read"/>
+  </Rule>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <bt:Sets DefaultMinVersion="1.3">
+        <bt:Set Name="Mailbox"/>
+      </bt:Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="aeSaveGroup">
+                <Label resid="GroupLabel"/>
+                <Control xsi:type="Button" id="aeSaveButton">
+                  <Label resid="ButtonLabel"/>
+                  <Supertip>
+                    <Title resid="ButtonLabel"/>
+                    <Description resid="ButtonTooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="Icon16"/>
+                    <bt:Image size="32" resid="Icon32"/>
+                    <bt:Image size="80" resid="Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="TaskpaneUrl"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="Icon16" DefaultValue="https://TU-USUARIO.github.io/ae-save-email/assets/icon-16.png"/>
+        <bt:Image id="Icon32" DefaultValue="https://TU-USUARIO.github.io/ae-save-email/assets/icon-32.png"/>
+        <bt:Image id="Icon80" DefaultValue="https://TU-USUARIO.github.io/ae-save-email/assets/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="TaskpaneUrl" DefaultValue="https://TU-USUARIO.github.io/ae-save-email/taskpane.html"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="GroupLabel" DefaultValue="AE Team"/>
+        <bt:String id="ButtonLabel" DefaultValue="Save to Commercial Info"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="ButtonTooltip" DefaultValue="Save this email to AE Team / 01 Commercial Info with CRM# and pump details."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
