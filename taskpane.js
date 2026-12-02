@@ -101,7 +101,8 @@ function getValues() {
   const v = {};
   EXCEL_COLUMNS.forEach(([id]) => {
     const el = $(id);
-    if (el) v[id] = el.value.trim();
+    // only form fields (inputs/selects/textareas) have .value; skip e.g. the <code id="fileName">
+    if (el && typeof el.value === "string") v[id] = el.value.trim();
   });
   v.date = new Date().toISOString().slice(0, 10);
   v.savedBy = mail.user;
